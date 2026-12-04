@@ -2,7 +2,7 @@
 type: project
 status: 已完成
 created: 2026-08-22
-updated: 2026-11-22
+updated: 2026-12-04
 tech:
   - Java 21
   - Spring Boot 4.0.7
@@ -55,12 +55,17 @@ remote: https://github.com/www12354jkl/EasyChat
 1. **Docker 全栈一键启动**：在 `D:\workspace\EasyChat\deploy` 按 `.env.example` 配置环境变量后执行 `docker compose up -d --build`，拉起 MySQL、Redis、Nacos、Kafka 及三个微服务容器。
 2. **本地 IDE / Windows 脚本运行**：确认 MySQL(`3306`)、Redis(`6379`)、Nacos(`8848`)、Kafka(`9092`) 就绪后，在 `D:\workspace\EasyChat\backend` 运行 `start-all.bat` 依次启动 `easychat-user`（`:8081`）、`easychat-chat`（HTTP `:8082` / Netty WS `:8083`）与 `easychat-gateway`（`:8080`）。
 3. **启动前端或桌面端**：在 `D:\workspace\EasyChat\frontend\easychat` 安装依赖后运行 `npm run dev`（Web 端，代理 `/api` 与 `/ws` 至 `:8080`）或 `npm run electron:dev`（Electron 桌面端）。详情见 [[deploy/部署说明]]。
+4. **云服务器仅部署后端**。复用已有 MySQL、Redis、Nacos，使用 `deploy/docker-compose.apps.yml` 启动 User、Chat、Gateway。此次云端 Gateway 的宿主机端口是 `18080`，部署和验收见 [[deploy/部署说明]]。
 
 ## 界面实测截图
 
 ![[assets/easychat-chat-window.png]]
 
+![[assets/easychat-chat-dark.png]]
+
 ![[assets/easychat-login.png]]
+
+![[assets/easychat-login-dark.png]]
 
 ## 相关文档
 
@@ -70,5 +75,7 @@ remote: https://github.com/www12354jkl/EasyChat
 - 缓存、队列与流控：[[architecture/Redis与Kafka设计]]
 - 流程图：[[flows/easychat-ws-kafka-push-flow.html|WebSocket 票据握手与 Kafka 多节点推送时序图]]
 - 部署：[[deploy/部署说明]]
+- API 文档在源码仓库的 `docs/easychat-openapi.yaml`，变更与校验见 [[devlog/2026-11-24|11 月 24 日开发日志]]。
+- 云端部署决策见 [[decisions/006-云端业务服务复用现有中间件并限制内存|ADR-006]]，恢复和验收见 [[devlog/2026-11-25|11 月 25 日开发日志]]。
 - 决策记录：[[decisions/001-内部通信从OpenFeign迁移至Dubbo接口级注册|001 Dubbo 接口级注册]] ｜ [[decisions/002-多实例WebSocket广播引入Kafka独立消费组与Redis-CAS在线态|002 Kafka WS 广播与 CAS]] ｜ [[decisions/003-WebSocket握手改用30秒一次性Ticket与统一鉴权契约|003 WS Ticket 握手契约]] ｜ [[decisions/004-双Token黑名单迁移非阻塞网关校验并采用Redis故障Fail-Closed策略|004 双 Token 黑名单与 Fail-Closed]] ｜ [[decisions/005-在线状态异步广播采用按userId分片单线程条带池|005 在线状态广播条带池]]
-- 开发日志：[[devlog/2026-11-20|2026-11-20 开发日志]] ｜ [[devlog/2026-11-22|2026-11-22 开发日志]]
+- 开发日志：[[devlog/2026-11-20|2026-11-20 开发日志]] ｜ [[devlog/2026-11-22|2026-11-22 开发日志]] ｜ [[devlog/2026-11-24|2026-11-24 开发日志]] ｜ [[devlog/2026-11-25|2026-11-25 开发日志]] ｜ [[devlog/2026-11-26|2026-11-26 开发日志]] ｜ [[projects/EasyChat/devlog/2026-11-29|2026-11-29 前端样式与移动端适配]] ｜ [[devlog/2026-12-04|2026-12-04 前端双主题与原生弹窗重设计]]
